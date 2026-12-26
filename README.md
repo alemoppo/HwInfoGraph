@@ -1,13 +1,23 @@
 # HwInfoGraph
 
-Visualizzatore locale C++17 per Windows, basato su Win32 e GDI. Non installa servizi e non si avvia con Windows.
+Visualizzatore locale C++17 per Windows, basato su Win32 e GDI. La dashboard si apre solo manualmente.
+
+## Avvio automatico della sola registrazione
+
+Su PC_INTEL, lasciare selezionati in HWiNFO «Esegui automaticamente all'avvio del sistema» e «Visualizza finestra sensori all'avvio», con «Minimizza finestra sensori all'avvio» disattivato. Mantenere la lingua italiana. Non serve la memoria condivisa.
+
+All'accesso di alemo l'attività `HwInfoGraph-AutoLog` esegue con privilegi elevati `C:\Program Files\HwInfoGraph\AutoLog.exe`. Attende fino a 150 secondi la finestra, cerca il pulsante 1437 di HWiNFO64, avvia un nuovo CSV datato e controlla che cresca. Se la registrazione è già attiva esce senza cambiarla. Non riparte se si chiude HWiNFO durante la sessione.
+
+Verifica: `Get-ScheduledTaskInfo HwInfoGraph-AutoLog` in PowerShell. LastTaskResult: 0 riuscito o già attivo, 10 sensori non trovati, 11 percorso, 12 avvio, 13 finestra Salva, 14 crescita file non confermata. In caso di errore controllare il CSV e usare la procedura manuale. Un aggiornamento dell'interfaccia può richiedere modifiche.
+
+Per reinstallare dopo la compilazione eseguire `install.ps1` da PowerShell amministratore con l'account indicato. Lo script è specifico per questo PC e percorso senza spazi. Per disattivare: `Disable-ScheduledTask -TaskName HwInfoGraph-AutoLog` da PowerShell amministratore.
 
 ## Registrare una sessione
 
 1. Aprire HWiNFO64 → Stato sensori → Imposta. Verificare intervallo di campionamento 2000 ms e registrazione ogni 1 ciclo.
 2. Premere **Avvia registrazione** e salvare un nuovo CSV in `logs`, ad esempio `2026-12-26_121430.csv`. Usare un nome diverso per ogni sessione. Conservare il formato predefinito verificato: UTF-8, data `gg.mm.aaaa`, ora `hh:mm:ss.mmm`, separatore virgola e decimali con punto.
 3. Aprire `HwInfoGraph.exe`. All'avvio sceglie l'ultimo nome `.csv` in ordine alfabetico in `logs`. Per cambiare sessione usare **Apri CSV**.
-4. Fermare la registrazione in HWiNFO. Chiudere la dashboard lascia attiva la registrazione. Dopo un riavvio è necessario avviarla di nuovo manualmente.
+4. Fermare la registrazione in HWiNFO. Chiudere la dashboard lascia attiva la registrazione.
 
 HWiNFO scrive tutti i sensori. Gli ultimi campioni possono andare persi in caso di blocco. Con la configurazione provata il CSV cresce di circa 90–100 MB al giorno. Non viene eliminato automaticamente.
 
