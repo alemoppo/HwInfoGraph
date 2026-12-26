@@ -1,36 +1,75 @@
 # HwInfoGraph
 
-Visualizzatore locale C++17 per Windows, basato su Win32 e GDI. La dashboard si apre solo manualmente.
+Dashboard per Windows x64 che visualizza i CSV di HWiNFO64. Permette di confrontare tre sensori nel tempo, consultare registrazioni precedenti e seguire un file mentre HWiNFO lo aggiorna.
 
-## Uso senza compilazione
+## Avvio rapido
 
-Scaricare **Code → Download ZIP**, estrarre la cartella e aprire `HwInfoGraph.exe` su Windows x64. La cartella `logs` è già inclusa. `AutoLog.exe` serve solo per l'automazione descritta sotto; per visualizzare i CSV basta la dashboard.
+1. Su GitHub scegli **Code → Download ZIP** ed estrai l'archivio in una cartella scrivibile.
+2. Avvia **`HwInfoGraph.exe`**. Entrambi gli eseguibili sono inclusi: non serve un compilatore.
+3. Premi **Apri CSV** e seleziona una registrazione di HWiNFO. Per leggere un file esistente puoi lasciare HWiNFO chiuso.
+4. Scegli un sensore dal menu sopra ciascun grafico. I numeri indicano la posizione nel CSV e possono cambiare da un computer all'altro.
 
-## Avvio automatico della sola registrazione
+### Comandi dei grafici
 
-Su PC_INTEL, lasciare selezionati in HWiNFO «Esegui automaticamente all'avvio del sistema» e «Visualizza finestra sensori all'avvio», con «Minimizza finestra sensori all'avvio» disattivato. Mantenere la lingua italiana. Non serve la memoria condivisa.
+| Azione | Comando |
+|---|---|
+| Leggere il valore a un dato orario | Sposta il puntatore sul grafico |
+| Cambiare intervallo da 1 minuto a 24 ore | Usa la rotella o il menu in alto |
+| Esplorare lo storico | Trascina orizzontalmente |
+| Tornare ai campioni più recenti | Premi **Ultimi dati** |
 
-All'accesso di alemo l'attività `HwInfoGraph-AutoLog` esegue con privilegi elevati `C:\Program Files\HwInfoGraph\AutoLog.exe`. Attende fino a 150 secondi la finestra, cerca il pulsante 1437 di HWiNFO64, avvia un nuovo CSV datato e controlla che cresca. Se la registrazione è già attiva esce senza cambiarla. Non riparte se si chiude HWiNFO durante la sessione.
+Minimo e massimo si riferiscono all'intervallo visibile. La dashboard controlla il CSV ogni 2 secondi. Quando è ridotta a icona sospende la lettura e recupera i campioni al ripristino. Cambiare sensore richiede una rilettura del file.
 
-Verifica: `Get-ScheduledTaskInfo HwInfoGraph-AutoLog` in PowerShell. LastTaskResult: 0 riuscito o già attivo, 10 sensori non trovati, 11 percorso, 12 avvio, 13 finestra Salva, 14 crescita file non confermata. In caso di errore controllare il CSV e usare la procedura manuale. Un aggiornamento dell'interfaccia può richiedere modifiche.
+## Registrare nuovi dati
 
-Per reinstallare dopo la compilazione eseguire `install.ps1` da PowerShell amministratore con l'account indicato. Lo script è specifico per questo PC e percorso senza spazi. Per disattivare: `Disable-ScheduledTask -TaskName HwInfoGraph-AutoLog` da PowerShell amministratore.
+1. Apri **Stato sensori** in [HWiNFO64](https://www.hwinfo.com/download/). Per un campione ogni 2 secondi imposta il campionamento a **2000 ms** e la registrazione ogni **1 ciclo**.
+2. Premi **Avvia registrazione** e salva un nuovo CSV nella cartella `logs` accanto a `HwInfoGraph.exe`. Usa un nome come `2026-01-31_143000.csv`.
+3. All'apertura la dashboard seleziona l'ultimo file `.csv` in ordine alfabetico in `logs`. Se è già aperta su un altro file, usa **Apri CSV**.
 
-## Registrare una sessione
+Il formato verificato è UTF-8 con data `gg.mm.aaaa`, ora `hh:mm:ss.mmm`, campi separati da virgole e punto decimale. Se il grafico rimane vuoto, controlla il formato e verifica che nel file ci siano righe di dati oltre all'intestazione.
 
-1. Aprire HWiNFO64 → Stato sensori → Imposta. Verificare intervallo di campionamento 2000 ms e registrazione ogni 1 ciclo.
-2. Premere **Avvia registrazione** e salvare un nuovo CSV in `logs`, ad esempio `2026-12-26_121430.csv`. Usare un nome diverso per ogni sessione. Conservare il formato predefinito verificato: UTF-8, data `gg.mm.aaaa`, ora `hh:mm:ss.mmm`, separatore virgola e decimali con punto.
-3. Aprire `HwInfoGraph.exe`. All'avvio sceglie l'ultimo nome `.csv` in ordine alfabetico in `logs`. Per cambiare sessione usare **Apri CSV**.
-4. Fermare la registrazione in HWiNFO. Chiudere la dashboard lascia attiva la registrazione.
+HWiNFO continua a registrare anche a dashboard chiusa. Per interrompere la scrittura usa **Arresta registrazione** in HWiNFO. I CSV non vengono eliminati automaticamente.
 
-HWiNFO scrive tutti i sensori. Gli ultimi campioni possono andare persi in caso di blocco. Con la configurazione provata il CSV cresce di circa 90–100 MB al giorno. Non viene eliminato automaticamente.
+## Registrazione automatica all'accesso (facoltativa)
 
-## Grafici
+`AutoLog.exe` avvia la registrazione tramite i pulsanti di HWiNFO e poi termina. La dashboard resta chiusa. L'automazione è progettata per l'interfaccia italiana di HWiNFO64 8.70 e richiede la finestra Windows **Salva con nome** in italiano. Altre lingue o versioni possono richiedere modifiche ad `AutoLog.cpp`.
 
-- Cambiare sensore dal menu di ciascun grafico. Il numero identifica la posizione nel CSV fra i sensori con lo stesso nome. Per le GPU verificare la corrispondenza con l'ordine in HWiNFO.
-- Valore al cursore e minimo/massimo nell'intervallo. Rotella o menu per lo zoom, trascinamento orizzontale per scorrere, **Ultimi dati** per tornare alla fine del file. Controllare l'ora dell'ultimo campione per sapere se la registrazione avanza.
-- Aggiornamento ogni 2 secondi. Riducendo a icona si sospende la lettura; al ripristino recupera i campioni. In memoria rimangono solo orari e tre valori per riga. Cambiare sensore richiede una rilettura progressiva. File molto grandi possono richiedere tempo.
+### Installazione
 
-## Compilazione
+1. Verifica che HWiNFO sia installato in `%ProgramW6432%\HWiNFO64` e che la registrazione manuale funzioni.
+2. Nelle impostazioni di HWiNFO attiva **Esegui automaticamente all'avvio del sistema** e **Visualizza finestra sensori all'avvio**. Lascia disattivata **Minimizza finestra sensori all'avvio**. Non serve la memoria condivisa.
+3. Dall'account che userà HWiNFO, apri PowerShell a 64 bit come amministratore nella cartella estratta ed esegui:
 
-Con MinGW-w64 (`g++` nel PATH), chiudere la dashboard e lanciare `build.cmd`. Entrambi gli eseguibili sono inclusi nel repository. I CSV sono esclusi da Git.
+   ```powershell
+   .\install.ps1
+   ```
+
+Lo script copia `AutoLog.exe` in `%ProgramFiles%\HwInfoGraph`, crea o aggiorna l'attività pianificata `HwInfoGraph-AutoLog` con privilegi elevati per l'account corrente e la avvia subito. I CSV restano nella cartella `logs` del progetto. Se sposti il progetto, esegui nuovamente lo script.
+
+All'accesso AutoLog attende fino a 150 secondi la finestra dei sensori. Se la registrazione è già attiva, esce senza interromperla. Altrimenti salva un nuovo CSV con data e ora e verifica che cresca. Se chiudi e riapri HWiNFO durante la sessione, riavvia manualmente la registrazione.
+
+### Diagnostica e disattivazione
+
+In PowerShell come amministratore:
+
+```powershell
+# Controlla l'esito dell'ultima esecuzione
+Get-ScheduledTaskInfo -TaskName HwInfoGraph-AutoLog
+
+# Disattiva l'automazione agli accessi successivi
+Disable-ScheduledTask -TaskName HwInfoGraph-AutoLog
+```
+
+| `LastTaskResult` a esecuzione conclusa | Significato |
+|---|---|
+| 0 | Registrazione avviata o già attiva |
+| 2 | Parametri o ambiente non validi |
+| 10 | Finestra dei sensori non disponibile |
+| 11 | Percorso di destinazione non valido o file già presente |
+| 12 | Impossibile premere il pulsante di avvio |
+| 13 | Impossibile compilare o confermare la finestra di salvataggio |
+| 14 | Crescita del CSV non confermata |
+
+## Compilazione dai sorgenti
+
+Il progetto usa C++17, Win32 e GDI. Installa MinGW-w64 con `g++` nel `PATH`, chiudi la dashboard ed esegui `build.cmd` per rigenerare entrambi gli eseguibili. Se usi l'attività pianificata, riesegui `install.ps1` per aggiornare anche la copia installata di AutoLog.

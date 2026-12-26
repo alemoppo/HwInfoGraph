@@ -1,8 +1,11 @@
+#Requires -RunAsAdministrator
 $ErrorActionPreference='Stop'
 $out=Join-Path $env:ProgramFiles 'HwInfoGraph'
 $logs=Join-Path $PSScriptRoot 'logs'
 $user=[Security.Principal.WindowsIdentity]::GetCurrent().Name
-if($user -ne 'PC_INTEL\alemo'){throw 'Account inatteso'}
+if($logs.Length -gt 200){throw 'Estrarre il progetto in un percorso piu breve.'}
+if(!(Test-Path -LiteralPath "$PSScriptRoot\AutoLog.exe" -PathType Leaf)){throw 'AutoLog.exe mancante'}
+New-Item $logs -ItemType Directory -Force | Out-Null
 New-Item $out -ItemType Directory -Force | Out-Null
 if((Get-Item $out).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Percorso non valido'}
 $exe=Join-Path $out 'AutoLog.exe'
