@@ -1,4 +1,7 @@
-logs/
+logs/*
+!logs/.gitkeep
 *.exe
+!/AutoLog.exe
+!/HwInfoGraph.exe
 *.csv
 *.txt

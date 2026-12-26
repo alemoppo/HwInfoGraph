@@ -2,6 +2,10 @@
 
 Visualizzatore locale C++17 per Windows, basato su Win32 e GDI. La dashboard si apre solo manualmente.
 
+## Uso senza compilazione
+
+Scaricare **Code → Download ZIP**, estrarre la cartella e aprire `HwInfoGraph.exe` su Windows x64. La cartella `logs` è già inclusa. `AutoLog.exe` serve solo per l'automazione descritta sotto; per visualizzare i CSV basta la dashboard.
+
 ## Avvio automatico della sola registrazione
 
 Su PC_INTEL, lasciare selezionati in HWiNFO «Esegui automaticamente all'avvio del sistema» e «Visualizza finestra sensori all'avvio», con «Minimizza finestra sensori all'avvio» disattivato. Mantenere la lingua italiana. Non serve la memoria condivisa.
@@ -29,4 +33,4 @@ HWiNFO scrive tutti i sensori. Gli ultimi campioni possono andare persi in caso 
 
 ## Compilazione
 
-Con MinGW-w64 (`g++` nel PATH), chiudere la dashboard e lanciare `build.cmd`. L'eseguibile è autonomo. I CSV e il binario locale sono esclusi da Git.
+Con MinGW-w64 (`g++` nel PATH), chiudere la dashboard e lanciare `build.cmd`. Entrambi gli eseguibili sono inclusi nel repository. I CSV sono esclusi da Git.
