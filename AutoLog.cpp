@@ -1,6 +1,7 @@
 #define NOMINMAX
 #include <cwchar>
 #include <windows.h>
+#include "licenses/notices.h"
 
 // HWiNFO 8.70, Italian UI. Never send input to the foreground window.
 static DWORD pid;
@@ -68,6 +69,7 @@ static bool click(HWND h, const wchar_t *label) {
          caption(h, label) && PostMessageW(h, BM_CLICK, 0, 0);
 }
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR directory, int) {
+  if (!wcscmp(directory, L"--licenses")) return printLicenses();
   if (!directory || !*directory || wcslen(directory) > 200)
     return 2;
   wchar_t program[MAX_PATH]{};

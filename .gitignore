@@ -5,3 +5,4 @@ logs/*
 !/HwInfoGraph.exe
 *.csv
 *.txt
+/build/

@@ -9,6 +9,7 @@
 
 #include <commdlg.h>
 #include <windowsx.h>
+#include "licenses/notices.h"
 using std::vector;
 using std::string;
 using std::wstring;
@@ -439,7 +440,8 @@ LRESULT CALLBACK proc(HWND h, UINT msg, WPARAM w, LPARAM l) {
   }
   return DefWindowProc(h, msg, w, l);
 }
-int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, LPWSTR, int show) {
+int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, LPWSTR args, int show) {
+  if (!wcscmp(args, L"--licenses")) return printLicenses();
   wchar_t path[4096];
   GetModuleFileName(nullptr, path, 4096);
   folder = fs::path(path).parent_path() / L"logs";

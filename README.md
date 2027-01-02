@@ -1,5 +1,7 @@
 # HwInfoGraph
 
+Il codice originale è distribuito con [licenza MIT](LICENSE). HWiNFO è un prodotto indipendente, da installare separatamente. Le licenze dei runtime sono incorporate in entrambi gli EXE: usa `.\HwInfoGraph.exe --licenses | Out-Host` o `.\AutoLog.exe --licenses | Out-Host` e conserva gli avvisi nella distribuzione. `build.cmd` richiede MinGW-w64 e PowerShell e controlla licenze e DLL.
+
 Dashboard per Windows x64 che visualizza i CSV di HWiNFO64. Permette di confrontare tre sensori nel tempo, consultare registrazioni precedenti e seguire un file mentre HWiNFO lo aggiorna.
 
 ## Avvio rapido
